@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fintech · Controle Financeiro Pessoal</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink:    '#10233B',
+            ink2:   '#1B3553',
+            paper:  '#F6F4EF',
+            card:   '#FFFFFF',
+            mint:   '#1FB58F',
+            mintsoft:'#E4F5EF',
+            coral:  '#E5544B',
+            coralsoft:'#FBE8E6',
+            gold:   '#E9A23B',
+            slatey: '#64748B',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            body:    ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Custom CSS (kept separate from HTML) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-paper font-body text-ink min-h-screen">
+
+  <!-- App shell -->
+  <div class="lg:flex">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar bg-ink text-white lg:w-64 lg:min-h-screen lg:fixed lg:inset-y-0 lg:left-0 z-20">
+      <div class="flex items-center justify-between lg:block px-6 py-5">
+        <div class="flex items-center gap-3">
+          <span class="logo-mark">₣</span>
+          <div>
+            <p class="font-display font-700 text-lg leading-none">Fintech</p>
+            <p class="text-[11px] text-white/50 mt-1 tracking-wide">CONTROLE PESSOAL</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nav: maps to database entities -->
+      <nav class="nav-scroll px-3 pb-5 lg:pb-0">
+        <ul class="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible">
+          <li><a href="#" class="nav-link nav-link--active"><span class="nav-ico">▦</span>Visão geral</a></li>
+          <li><a href="#" class="nav-link"><span class="nav-ico">↑</span>Receitas</a></li>
+          <li><a href="#" class="nav-link"><span class="nav-ico">↓</span>Despesas</a></li>
+          <li><a href="#" class="nav-link"><span class="nav-ico">◷</span>Dívidas</a></li>
+          <li><a href="#" class="nav-link"><span class="nav-ico">◆</span>Investimentos</a></li>
+          <li><a href="#" class="nav-link"><span class="nav-ico">◎</span>Metas</a></li>
+          <li><a href="#" class="nav-link"><span class="nav-ico">▤</span>Categorias</a></li>
+        </ul>
+      </nav>
+
+      <div class="hidden lg:block mt-auto px-6 py-5 border-t border-white/10">
+        <div class="flex items-center gap-3">
+          <span class="avatar">MS</span>
+          <div class="leading-tight">
+            <p class="text-sm font-600">Marina Souza</p>
+            <p class="text-[11px] text-white/50">marina@email.com</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <main class="lg:ml-64 flex-1">
+
+      <!-- Topbar -->
+      <header class="topbar bg-paper/80 px-5 sm:px-8 py-5 flex items-center justify-between gap-4">
+        <div>
+          <p class="text-[12px] text-slatey tracking-wide">Junho · 2026</p>
+          <h1 class="font-display font-700 text-xl sm:text-2xl">Olá, Marina</h1>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="icon-btn" aria-label="Notificações">
+            <span>◔</span>
+            <span class="badge-dot"></span>
+          </button>
+          <button class="btn-primary hidden sm:inline-flex">+ Novo lançamento</button>
+        </div>
+      </header>
+
+      <div class="px-5 sm:px-8 pb-28 lg:pb-10 space-y-6">
+
+        <!-- ===== SIGNATURE: Balance flow bar ===== -->
+        <section class="balance-card text-white p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div>
+              <p class="text-white/60 text-sm">Saldo do mês</p>
+              <p class="font-display font-700 text-3xl sm:text-4xl mt-1">R$ 4.820,75</p>
+              <p class="text-mint text-sm mt-2 font-500">+12,4% em relação a maio</p>
+            </div>
+            <div class="text-sm text-white/70">
+              <p class="moeda">Moeda padrão · BRL</p>
+            </div>
+          </div>
+
+          <!-- the flow bar -->
+          <div class="flow-track mt-7">
+            <div class="flow-in" style="width:62%"></div>
+            <div class="flow-out" style="width:38%"></div>
+          </div>
+          <div class="flex justify-between mt-3 text-sm">
+            <span class="flex items-center gap-2"><i class="dot dot--in"></i>Receitas R$ 7.450,00</span>
+            <span class="flex items-center gap-2"><i class="dot dot--out"></i>Despesas R$ 2.629,25</span>
+          </div>
+        </section>
+
+        <!-- ===== KPI cards (entities) ===== -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <article class="stat-card">
+            <div class="stat-top">
+              <span class="stat-ico bg-mintsoft text-mint">↑</span>
+              <span class="stat-tag">Receitas</span>
+            </div>
+            <p class="stat-value">R$ 7.450,00</p>
+            <p class="stat-sub">14 lançamentos este mês</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span class="stat-ico bg-coralsoft text-coral">↓</span>
+              <span class="stat-tag">Despesas</span>
+            </div>
+            <p class="stat-value">R$ 2.629,25</p>
+            <p class="stat-sub">9 pagas · 3 pendentes</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span class="stat-ico bg-[#FBF1DD] text-gold">◷</span>
+              <span class="stat-tag">Dívidas</span>
+            </div>
+            <p class="stat-value">R$ 1.180,00</p>
+            <p class="stat-sub">2 ativas · venc. próximo</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span class="stat-ico bg-[#E7EDF6] text-ink2">◆</span>
+              <span class="stat-tag">Investimentos</span>
+            </div>
+            <p class="stat-value">R$ 12.340,00</p>
+            <p class="stat-sub">+R$ 540 de retorno</p>
+          </article>
+        </section>
+
+        <!-- ===== Two-column: transactions + side ===== -->
+        <section class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+
+          <!-- Recent transactions (receita / despesa) -->
+          <div class="panel xl:col-span-2">
+            <div class="panel-head">
+              <h2 class="panel-title">Lançamentos recentes</h2>
+              <a href="#" class="panel-link">Ver todos</a>
+            </div>
+
+            <ul class="divide-list">
+              <li class="tx-row">
+                <span class="tx-ico bg-mintsoft text-mint">↑</span>
+                <div class="tx-main">
+                  <p class="tx-desc">Salário</p>
+                  <p class="tx-meta">Trabalho · 05 jun</p>
+                </div>
+                <span class="tx-cat">Recorrente</span>
+                <span class="tx-val tx-val--in">+R$ 5.200,00</span>
+              </li>
+
+              <li class="tx-row">
+                <span class="tx-ico bg-coralsoft text-coral">↓</span>
+                <div class="tx-main">
+                  <p class="tx-desc">Aluguel</p>
+                  <p class="tx-meta">Moradia · 08 jun</p>
+                </div>
+                <span class="tx-cat">Paga</span>
+                <span class="tx-val tx-val--out">−R$ 1.450,00</span>
+              </li>
+
+              <li class="tx-row">
+                <span class="tx-ico bg-mintsoft text-mint">↑</span>
+                <div class="tx-main">
+                  <p class="tx-desc">Freelance · landing page</p>
+                  <p class="tx-meta">Trabalho · 09 jun</p>
+                </div>
+                <span class="tx-cat">Única</span>
+                <span class="tx-val tx-val--in">+R$ 2.250,00</span>
+              </li>
+
+              <li class="tx-row">
+                <span class="tx-ico bg-coralsoft text-coral">↓</span>
+                <div class="tx-main">
+                  <p class="tx-desc">Supermercado</p>
+                  <p class="tx-meta">Alimentação · 10 jun</p>
+                </div>
+                <span class="tx-cat">Paga</span>
+                <span class="tx-val tx-val--out">−R$ 612,40</span>
+              </li>
+
+              <li class="tx-row">
+                <span class="tx-ico bg-coralsoft text-coral">↓</span>
+                <div class="tx-main">
+                  <p class="tx-desc">Assinatura streaming</p>
+                  <p class="tx-meta">Lazer · 11 jun</p>
+                </div>
+                <span class="tx-cat tx-cat--pending">Pendente</span>
+                <span class="tx-val tx-val--out">−R$ 55,90</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Side column: metas + notificacoes -->
+          <div class="space-y-6">
+
+            <!-- Meta -->
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Meta em destaque</h2>
+              </div>
+              <div class="goal">
+                <p class="goal-name">Reserva de emergência</p>
+                <p class="goal-nums">
+                  <span class="goal-cur">R$ 6.800</span>
+                  <span class="goal-target">/ R$ 10.000</span>
+                </p>
+                <div class="goal-track"><div class="goal-fill" style="width:68%"></div></div>
+                <p class="goal-foot">68% concluído · prazo dez 2026</p>
+              </div>
+            </div>
+
+            <!-- Notificacoes -->
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Alertas</h2>
+                <span class="count-pill">3</span>
+              </div>
+              <ul class="alert-list">
+                <li class="alert-row">
+                  <span class="alert-bar alert-bar--gold"></span>
+                  <div>
+                    <p class="alert-text">Fatura do cartão vence em 3 dias</p>
+                    <p class="alert-meta">Dívida · R$ 680,00</p>
+                  </div>
+                </li>
+                <li class="alert-row">
+                  <span class="alert-bar alert-bar--mint"></span>
+                  <div>
+                    <p class="alert-text">Meta "Viagem" atingiu 50%</p>
+                    <p class="alert-meta">Meta · há 2 dias</p>
+                  </div>
+                </li>
+                <li class="alert-row">
+                  <span class="alert-bar alert-bar--coral"></span>
+                  <div>
+                    <p class="alert-text">Despesa de luz pendente</p>
+                    <p class="alert-meta">Despesa · vence hoje</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ===== Mobile bottom nav ===== -->
+  <nav class="mobile-nav lg:hidden">
+    <a href="#" class="mnav-item mnav-item--active"><span>▦</span><b>Geral</b></a>
+    <a href="#" class="mnav-item"><span>↑</span><b>Receitas</b></a>
+    <a href="#" class="mnav-fab">+</a>
+    <a href="#" class="mnav-item"><span>↓</span><b>Despesas</b></a>
+    <a href="#" class="mnav-item"><span>◎</span><b>Metas</b></a>
+  </nav>
+
+</body>
+</html>
